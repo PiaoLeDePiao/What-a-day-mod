@@ -15,7 +15,7 @@ public class ChasmClientCommands {
 
     @SubscribeEvent
     public static void onRegisterClientCommands(RegisterClientCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("chasm")
+        event.getDispatcher().register(Commands.literal("what_a_day")
             .then(Commands.literal("music")
                 .then(Commands.literal("play").executes(ctx -> {
                     ChasmMusic.playNow(Minecraft.getInstance());

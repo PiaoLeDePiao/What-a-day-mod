@@ -24,7 +24,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public class GlueHandler {
 
     public static final ResourceLocation SUPER_GLUE_ID = ResourceLocation.fromNamespaceAndPath("create", "super_glue");
-    private static final ResourceLocation REACH_ID = ResourceLocation.fromNamespaceAndPath("chasm", "glue_reach");
+    private static final ResourceLocation REACH_ID = ResourceLocation.fromNamespaceAndPath("what_a_day", "glue_reach");
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {

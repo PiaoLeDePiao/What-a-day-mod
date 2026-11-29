@@ -6,13 +6,13 @@
 ## 一、功能总览
 
 ### v0.1 已有功能
-1. 坐骑速度：马/驴/骡/骆驼/羊驼/行商羊驼/猪/炽足兽/骷髅马/僵尸马 逐种倍率，config/chasm.toml 可调。
+1. 坐骑速度：马/驴/骡/骆驼/羊驼/行商羊驼/猪/炽足兽/骷髅马/僵尸马 逐种倍率，config/what_a_day.toml 可调。
 2. 强力胶强化：耐久按配置同步（新物品默认即近无限，旧物品进世界后自动同步）+ 使用距离无上限（持胶时提升交互范围属性），可配置。
 3. 飞行药水：缓降药水+幻翼膜=30分钟；再+红石=2小时。喷溅/滞留/药箭齐全，图标 Fly.png。
 4. 天坑结构：主世界随机生成（详见下方 v0.3 形状系统），噪声边缘、按群系的崖壁条纹与
    底部生态（熔岩海/繁茂洞穴/幽匿/珊瑚/沙漠等）、水瀑/藤蔓/沙柱/悬空残骸装饰、
    海洋权重×3、出生点保护；生成频率由 config 的 frequency 接受概率控制（默认 0.35 ≈ 远古城市级，改小更稀有）。
-5. 本地 mp3 背景音乐：放入 config/chasm/music/ 随机插播，概率/音量/间隔可调；/chasm music 控制。
+5. 本地 mp3 背景音乐：放入 config/what_a_day/music/ 随机插播，概率/音量/间隔可调；/what_a_day music 控制。
 
 ### v0.2 新增功能
 6. 鞘翅合成：幻翼膜/下界合金锭/幻翼膜 + 幻翼膜/末影之眼/幻翼膜 + 幻翼膜/空/幻翼膜。
@@ -22,7 +22,7 @@
    使用瞬间给鞘翅更强速度加成，等级越高越快。
 10. 收割作物概率掉落：钻石 0.2%、下界合金锭 0.1%（默认，0.1%~1% 可调），
     范围 = #minecraft:crops + 可配置额外方块（默认含甘蔗/仙人掌/下界疣/可可豆）。
-11. /chasm adv 诊断：显示已加载进度数、选项卡数、数据包进度文件数，
+11. /what_a_day adv 诊断：显示已加载进度数、选项卡数、数据包进度文件数，
     用于排查"进度选项卡显示不全"（见常见问题）。
 
 ### v0.3 新增/变更
@@ -44,7 +44,7 @@
 
 1. 把本 zip 完整解压到一个文件夹（重要：不要在 zip 里直接双击）。
 2. 双击 build.bat，等待自动下载 JDK 21 + Gradle 8.10.2 + NeoForge 依赖（约 600MB）。
-3. 成功后产物在 build\libs\chasm-0.3.0-all.jar。
+3. 成功后产物在 build\libs\what_a_day-0.3.0-all.jar。
 4. 把该 jar 复制到手机 FCL/.minecraft/versions/1.21.1-NeoForge/mods/。
 
 若窗口闪退：在文件夹地址栏输入 cmd 回车，再输入 build.bat 回车，把报错截图发回。
@@ -52,17 +52,17 @@
 
 ## 三、配置
 
-首次进游戏后自动生成 config/chasm.toml（含中文注释，改完重进世界生效）。
-music 目录需手动创建：config/chasm/music/，放入 .mp3 文件即可。
+首次进游戏后自动生成 config/what_a_day.toml（含中文注释，改完重进世界生效）。
+music 目录需手动创建：config/what_a_day/music/，放入 .mp3 文件即可。
 
 ## 四、常见问题
 
 Q1 进度选项卡显示不全？
-   先运行 /chasm adv：若"文件数"明显大于"已加载数"，说明部分进度文件加载失败
+   先运行 /what_a_day adv：若"文件数"明显大于"已加载数"，说明部分进度文件加载失败
    （多为模组间物品/条件引用缺失），把 logs/latest.log 中 "Couldn't load advancement"
    相关报错发回，可针对性修复；若两数一致则属于界面布局问题，同样反馈即可。
 
-Q2 天坑只在未探索区域生成，用 /locate structure chasm:sinkhole 找。
+Q2 天坑只在未探索区域生成，用 /locate structure what_a_day:sinkhole 找。
    想看固定形状效果：把 shape_mode 改为 "fixed"、fixed_shape 改为想要的形状。
 
 Q3 强力胶改动对已有物品也生效（重进世界后拾取/使用时刷新）。
@@ -74,7 +74,7 @@ Q4 音乐仅单人模式生效；与 NetMusic 互不干扰。
 - 天坑最长轴受游戏结构系统限制约 16 区块（配合重尾分布观感近似更大）。
 - 联动结构只会在天坑中心区块内放置（保证不被后续雕刻覆盖），规模为"遗迹"级别。
 - 项目经 GitHub Actions 真机编译验证；若遇新问题请把 logs 发回。
-- 配置 GUI 暂未提供，直接用文本编辑器改 chasm.toml。
+- 配置 GUI 暂未提供，直接用文本编辑器改 what_a_day.toml。
 
 ## 网络问题（重要）
 
@@ -95,15 +95,15 @@ Q4 音乐仅单人模式生效；与 NetMusic 互不干扰。
 "plugin ... was not found"。推荐改用 GitHub Actions 免费在线构建：
 
 1. 注册/登录 GitHub（github.com，免费账号）
-2. 右上角 + 号 → New repository → 名字随意（如 chasm-mod）→
+2. 右上角 + 号 → New repository → 名字随意（如 what_a_day-mod）→
    Public → Create repository
-3. 进入仓库 → Add file → Upload files → 把 chasm-mod 文件夹里的
+3. 进入仓库 → Add file → Upload files → 把 what_a_day-mod 文件夹里的
    全部内容（包括 .github 文件夹）拖拽上传 → Commit changes
    （.jdk / .gradle-dist / .gradle 三个本地文件夹不用上传）
 4. 上传完成后构建自动开始：仓库页 → Actions 标签 → 点 build
    运行记录查看进度（约 3~8 分钟）
-5. 成功后页面底部 Artifacts → chasm-mod → 下载 zip
-6. 解压得到 chasm-0.3.0-all.jar → 放入手机 FCL 的 mods 文件夹
+5. 成功后页面底部 Artifacts → what_a_day-mod → 下载 zip
+6. 解压得到 what_a_day-0.3.0-all.jar → 放入手机 FCL 的 mods 文件夹
 
 若 github.com 打开缓慢：在第 5 步下载链接前面加 https://gh-proxy.com/
 前缀即可加速。以后代码更新：重新上传覆盖文件即可触发新构建。

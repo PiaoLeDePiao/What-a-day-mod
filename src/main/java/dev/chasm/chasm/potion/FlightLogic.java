@@ -13,7 +13,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @EventBusSubscriber(modid = Chasm.MODID)
 public class FlightLogic {
 
-    private static final String GRANTED_KEY = "chasm:flight_granted";
+    private static final String GRANTED_KEY = "what_a_day:flight_granted";
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {

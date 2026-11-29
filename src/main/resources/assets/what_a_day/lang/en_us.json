@@ -1,0 +1,13 @@
+{
+  "effect.what_a_day.flight": "Flight",
+  "item.minecraft.potion.effect.what_a_day_flight": "Potion of Flight",
+  "item.minecraft.potion.effect.what_a_day_flight_long": "Potion of Flight (Extended)",
+  "item.minecraft.splash_potion.effect.what_a_day_flight": "Splash Potion of Flight",
+  "item.minecraft.splash_potion.effect.what_a_day_flight_long": "Splash Potion of Flight (Extended)",
+  "item.minecraft.lingering_potion.effect.what_a_day_flight": "Lingering Potion of Flight",
+  "item.minecraft.lingering_potion.effect.what_a_day_flight_long": "Lingering Potion of Flight (Extended)",
+  "item.minecraft.tipped_arrow.effect.what_a_day_flight": "Arrow of Flight",
+  "item.minecraft.tipped_arrow.effect.what_a_day_flight_long": "Arrow of Flight (Extended)",
+  "enchantment.what_a_day.endless_boost": "Endless Boost",
+  "enchantment.what_a_day.endless_boost.desc": "Keeps boosting elytra flight until you land"
+}

@@ -18,16 +18,16 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 public class MountSpeedHandler {
 
     private static final Map<EntityType<?>, ResourceLocation> MODIFIER_IDS = Map.of(
-        EntityType.HORSE, ResourceLocation.fromNamespaceAndPath("chasm", "mount_horse"),
-        EntityType.DONKEY, ResourceLocation.fromNamespaceAndPath("chasm", "mount_donkey"),
-        EntityType.MULE, ResourceLocation.fromNamespaceAndPath("chasm", "mount_mule"),
-        EntityType.CAMEL, ResourceLocation.fromNamespaceAndPath("chasm", "mount_camel"),
-        EntityType.LLAMA, ResourceLocation.fromNamespaceAndPath("chasm", "mount_llama"),
-        EntityType.TRADER_LLAMA, ResourceLocation.fromNamespaceAndPath("chasm", "mount_trader_llama"),
-        EntityType.PIG, ResourceLocation.fromNamespaceAndPath("chasm", "mount_pig"),
-        EntityType.STRIDER, ResourceLocation.fromNamespaceAndPath("chasm", "mount_strider"),
-        EntityType.SKELETON_HORSE, ResourceLocation.fromNamespaceAndPath("chasm", "mount_skeleton_horse"),
-        EntityType.ZOMBIE_HORSE, ResourceLocation.fromNamespaceAndPath("chasm", "mount_zombie_horse")
+        EntityType.HORSE, ResourceLocation.fromNamespaceAndPath("what_a_day", "mount_horse"),
+        EntityType.DONKEY, ResourceLocation.fromNamespaceAndPath("what_a_day", "mount_donkey"),
+        EntityType.MULE, ResourceLocation.fromNamespaceAndPath("what_a_day", "mount_mule"),
+        EntityType.CAMEL, ResourceLocation.fromNamespaceAndPath("what_a_day", "mount_camel"),
+        EntityType.LLAMA, ResourceLocation.fromNamespaceAndPath("what_a_day", "mount_llama"),
+        EntityType.TRADER_LLAMA, ResourceLocation.fromNamespaceAndPath("what_a_day", "mount_trader_llama"),
+        EntityType.PIG, ResourceLocation.fromNamespaceAndPath("what_a_day", "mount_pig"),
+        EntityType.STRIDER, ResourceLocation.fromNamespaceAndPath("what_a_day", "mount_strider"),
+        EntityType.SKELETON_HORSE, ResourceLocation.fromNamespaceAndPath("what_a_day", "mount_skeleton_horse"),
+        EntityType.ZOMBIE_HORSE, ResourceLocation.fromNamespaceAndPath("what_a_day", "mount_zombie_horse")
     );
 
     @SubscribeEvent

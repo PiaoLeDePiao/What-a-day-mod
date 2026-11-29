@@ -12,7 +12,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(Chasm.MODID)
 public class Chasm {
-    public static final String MODID = "chasm";
+    public static final String MODID = "what_a_day";
 
     public Chasm(IEventBus modBus, ModContainer container) {
         ChasmConfig.init(container);

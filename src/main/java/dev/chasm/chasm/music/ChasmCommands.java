@@ -18,7 +18,7 @@ public class ChasmCommands {
 
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("chasm")
+        event.getDispatcher().register(Commands.literal("what_a_day")
             .then(Commands.literal("adv").executes(ctx -> {
                 int total = 0;
                 int tabCount = 0;

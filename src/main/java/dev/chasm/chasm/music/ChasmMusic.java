@@ -108,7 +108,7 @@ public class ChasmMusic {
     }
 
     private static Path pickTrack() {
-        Path dir = FMLPaths.CONFIGDIR.get().resolve("chasm").resolve("music");
+        Path dir = FMLPaths.CONFIGDIR.get().resolve("what_a_day").resolve("music");
         List<Path> tracks = new ArrayList<>();
         try {
             if (!Files.isDirectory(dir))

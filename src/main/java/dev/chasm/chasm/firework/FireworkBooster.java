@@ -23,7 +23,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  */
 public final class FireworkBooster {
 
-    private static final String ENDLESS_KEY = "chasm:endless_boost";
+    private static final String ENDLESS_KEY = "what_a_day:endless_boost";
     private static final ResourceKey<net.minecraft.world.item.enchantment.Enchantment> ENDLESS_ENCHANTMENT_KEY =
             ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(Chasm.MODID, "endless_boost"));
 

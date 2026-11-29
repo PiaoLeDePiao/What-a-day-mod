@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.chasm.chasm.mixin",
+  "refmap": "what_a_day.refmap.json",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FireworkRocketItemMixin"
+  ]
+}

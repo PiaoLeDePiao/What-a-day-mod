@@ -4,28 +4,28 @@ license="All rights reserved"
 issueTrackerURL=""
 
 [[mods]]
-modId="chasm"
+modId="what_a_day"
 version="${version}"
-displayName="天坑奇观 Chasm"
-description="坐骑提速、无限强力胶、飞行药水、天坑结构、本地背景音乐。全部功能可在 config/chasm.toml 中调整。"
+displayName="What a Day（勇者的退休生活）"
+description="NeoForge 1.21.1 · 版本 ${version} —— 坐骑提速、无限强力胶、飞行药水、天坑结构、本地背景音乐。全部功能可在 config/what_a_day.toml 中调整。"
 authors=["whataday"]
 displayURL=""
 
-[[dependencies.chasm]]
+[[dependencies.what_a_day]]
 modId="neoforge"
 type="required"
 versionRange="[21.1.252,)"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.chasm]]
+[[dependencies.what_a_day]]
 modId="minecraft"
 type="required"
 versionRange="[1.21.1]"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.chasm]]
+[[dependencies.what_a_day]]
 modId="create"
 type="required"
 versionRange="[6.0,7)"
@@ -34,4 +34,4 @@ side="BOTH"
 
 
 [[mixins]]
-config="chasm.mixins.json"
+config="what_a_day.mixins.json"

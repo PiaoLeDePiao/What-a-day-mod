@@ -48,3 +48,7 @@ tasks.withType(ProcessResources).configureEach {
         expand version: project.version
     }
 }
+
+mixin {
+    add sourceSets.main, 'what_a_day.refmap.json'
+}
