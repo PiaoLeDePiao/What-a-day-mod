@@ -49,6 +49,3 @@ tasks.withType(ProcessResources).configureEach {
     }
 }
 
-mixin {
-    add sourceSets.main, 'what_a_day.refmap.json'
-}
