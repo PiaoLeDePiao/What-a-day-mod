@@ -1,23 +1,20 @@
 package dev.chasm.chasm.mixin;
 
-import dev.chasm.chasm.ChasmConfig;
 import net.minecraft.world.item.FireworkRocketItem;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.Overwrite;
 
 /**
- * 让烟花变成"可附魔"物品（附魔能力 1），
- * 配合数据驱动的 chasm:endless_boost 附魔（supported_items 为烟花）。
+ * 让烟花可以在附魔台附魔。
+ * 1.21.1 没有 enchantable 数据组件（1.21.2 才加入），可附魔性由
+ * Item.getEnchantmentValue 决定——烟花原返回 0，这里改为 1。
+ * 附魔台只会列出 supported_items 含烟花的附魔（即 chasm:endless_boost）。
  */
 @Mixin(FireworkRocketItem.class)
 public class FireworkRocketItemMixin {
 
-    @Inject(method = "getEnchantmentValue", at = @At("HEAD"), cancellable = true)
-    private void chasm$makeFireworksEnchantable(CallbackInfoReturnable<Integer> cir) {
-        if (ChasmConfig.ENABLE_FIREWORKS.get()) {
-            cir.setReturnValue(1);
-        }
+    @Overwrite
+    public int getEnchantmentValue() {
+        return 1;
     }
 }

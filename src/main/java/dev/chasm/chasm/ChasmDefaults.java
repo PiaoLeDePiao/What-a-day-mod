@@ -23,7 +23,5 @@ public class ChasmDefaults {
         if (glue != null && glue != Items.AIR) {
             event.modify(glue, builder -> builder.set(DataComponents.MAX_DAMAGE, GLUE_DEFAULT_MAX_DAMAGE));
         }
-        // 烟花：默认可附魔（值 1），配合数据驱动的 chasm:endless_boost 附魔
-        event.modify(Items.FIREWORK_ROCKET, builder -> builder.set(DataComponents.ENCHANTABLE, 1));
     }
 }
