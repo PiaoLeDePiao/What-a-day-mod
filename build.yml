@@ -1,0 +1,39 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: chasm-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Download Gradle 8.10.2
+        run: |
+          curl -L -o gradle.zip https://services.gradle.org/distributions/gradle-8.10.2-bin.zip
+          unzip -q gradle.zip
+
+      - name: Remove stale chasm namespace
+        run: rm -rf src/main/resources/assets/chasm src/main/resources/data/chasm
+
+      - name: Build
+        run: ./gradle-8.10.2/bin/gradle --no-daemon --console=plain build
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: what-a-day-mod
+          path: build/libs/*-all.jar
