@@ -52,6 +52,7 @@ public class MountSpeedHandler {
         if (speed == null)
             return;
         // amount = 倍率 - 1（add_multiplied_total 会把总值乘上 1+amount）
+        speed.removeModifier(id);
         speed.addPermanentModifier(new AttributeModifier(id, multiplier - 1.0,
             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     }
