@@ -18,6 +18,7 @@ public class Chasm {
         ChasmConfig.init(container);
         // 强力胶：修改 Create 物品的默认组件（耐久）
         modBus.addListener(ChasmDefaults::modifyDefaultComponents);
+        modBus.addListener(ChasmStructures::onRegister);
         // 飞行药水：效果、药水、酿造配方
         ChasmPotions.MOB_EFFECTS.register(modBus);
         ChasmPotions.POTIONS.register(modBus);

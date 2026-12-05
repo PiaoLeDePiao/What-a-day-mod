@@ -18,8 +18,11 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /**
  * FR-5：本地 mp3 背景音乐（客户端）。
- * 随机插入式：每 20 秒按配置概率尝试播放 config/chasm/music/ 下的一首 mp3；
+ * 随机插入式：每 20 秒按配置概率尝试播放一首 mp3；
  * 不重叠原版音乐时播放前停掉原版音乐，播完原版会自动续上。
+ * 曲库目录（全部扫描，合并随机）：
+ *   config/what_a_day/music/（本模组）
+ *   config/netmusic/ 与 config/net_music/（NetMusic 模组的音乐文件夹）
  */
 @EventBusSubscriber(modid = Chasm.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
 public class ChasmMusic {
@@ -62,7 +65,7 @@ public class ChasmMusic {
         tryPlay(mc);
     }
 
-    /** 手动播放（/chasm music play 触发）。 */
+    /** 手动播放（/what_a_day music play 触发）。 */
     public static void playNow(Minecraft mc) {
         Path file = pickTrack();
         if (file == null)
@@ -108,21 +111,34 @@ public class ChasmMusic {
     }
 
     private static Path pickTrack() {
-        Path dir = FMLPaths.CONFIGDIR.get().resolve("what_a_day").resolve("music");
+        List<Path> dirs = new ArrayList<>();
+        Path primary = FMLPaths.CONFIGDIR.get().resolve("what_a_day").resolve("music");
+        dirs.add(primary);
+        dirs.add(FMLPaths.CONFIGDIR.get().resolve("netmusic"));
+        dirs.add(FMLPaths.CONFIGDIR.get().resolve("net_music"));
+
         List<Path> tracks = new ArrayList<>();
-        try {
-            if (!Files.isDirectory(dir))
-                Files.createDirectories(dir);
-            try (DirectoryStream<Path> stream = Files.newDirectoryStream(dir)) {
-                for (Path p : stream) {
-                    String name = p.getFileName().toString().toLowerCase();
-                    if (Files.isRegularFile(p) && name.endsWith(".mp3"))
-                        tracks.add(p);
+        for (Path dir : dirs) {
+            try {
+                if (!Files.isDirectory(dir))
+                    continue;
+                try (DirectoryStream<Path> stream = Files.newDirectoryStream(dir)) {
+                    for (Path p : stream) {
+                        String name = p.getFileName().toString().toLowerCase();
+                        if (Files.isRegularFile(p) && name.endsWith(".mp3"))
+                            tracks.add(p);
+                    }
                 }
+            } catch (Exception ignored) {
             }
-        } catch (Exception e) {
-            return null;
         }
+
+        try {
+            if (!Files.isDirectory(primary))
+                Files.createDirectories(primary);
+        } catch (Exception ignored) {
+        }
+
         if (tracks.isEmpty())
             return null;
         return tracks.get(RANDOM.nextInt(tracks.size()));

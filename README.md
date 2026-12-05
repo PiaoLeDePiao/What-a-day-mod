@@ -1,4 +1,4 @@
-# Chasm 天坑奇观 —— 定制模组（v0.3.0）
+# What a Day（勇者的退休生活）—— 定制模组（v0.5.0）
 
 目标平台：Minecraft 1.21.1 + NeoForge 21.1.252（你的 FCL 实装版本），JDK 21 构建。
 依赖：Create（机械动力）6.0.x 为必需。
@@ -44,7 +44,7 @@
 
 1. 把本 zip 完整解压到一个文件夹（重要：不要在 zip 里直接双击）。
 2. 双击 build.bat，等待自动下载 JDK 21 + Gradle 8.10.2 + NeoForge 依赖（约 600MB）。
-3. 成功后产物在 build\libs\what_a_day-0.3.0-all.jar。
+3. 成功后产物在 build\libs\what_a_day-0.5.0-all.jar。
 4. 把该 jar 复制到手机 FCL/.minecraft/versions/1.21.1-NeoForge/mods/。
 
 若窗口闪退：在文件夹地址栏输入 cmd 回车，再输入 build.bat 回车，把报错截图发回。
@@ -58,9 +58,12 @@ music 目录需手动创建：config/what_a_day/music/，放入 .mp3 文件即�
 ## 四、常见问题
 
 Q1 进度选项卡显示不全？
+   1.21.1 的原版进度界面自带 NeoForge 分页修复（窗口上方有 < 和 > 翻页按钮，全部选项卡可达）。
+   若你装了 BetterAdvancements（更好的进度），它会替换原版界面且无分页、选项卡会溢出——
+   请禁用该模组后使用原版界面（本包已随安装步骤自动禁用）。
    先运行 /what_a_day adv：若"文件数"明显大于"已加载数"，说明部分进度文件加载失败
    （多为模组间物品/条件引用缺失），把 logs/latest.log 中 "Couldn't load advancement"
-   相关报错发回，可针对性修复；若两数一致则属于界面布局问题，同样反馈即可。
+   相关报错发回，可针对性修复；若两数一致则属于界面布局问题：优先禁用 BetterAdvancements 换回原版分页界面。
 
 Q2 天坑只在未探索区域生成，用 /locate structure what_a_day:sinkhole 找。
    想看固定形状效果：把 shape_mode 改为 "fixed"、fixed_shape 改为想要的形状。
@@ -103,7 +106,7 @@ Q4 音乐仅单人模式生效；与 NetMusic 互不干扰。
 4. 上传完成后构建自动开始：仓库页 → Actions 标签 → 点 build
    运行记录查看进度（约 3~8 分钟）
 5. 成功后页面底部 Artifacts → what_a_day-mod → 下载 zip
-6. 解压得到 what_a_day-0.3.0-all.jar → 放入手机 FCL 的 mods 文件夹
+6. 解压得到 what_a_day-0.5.0-all.jar → 放入手机 FCL 的 mods 文件夹
 
 若 github.com 打开缓慢：在第 5 步下载链接前面加 https://gh-proxy.com/
 前缀即可加速。以后代码更新：重新上传覆盖文件即可触发新构建。

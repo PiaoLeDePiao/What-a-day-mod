@@ -5,6 +5,7 @@ import dev.chasm.chasm.ChasmConfig;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
@@ -32,6 +33,13 @@ public class SinkholeStructure extends Structure {
     @Override
     public StructureType<?> type() {
         return ChasmStructures.SINKHOLE_TYPE.get();
+    }
+
+    /** 动态返回全部群系：空集合会被判定为"任何群系都不允许"，导致结构不生成、/locate 找不到。 */
+    @Override
+    public HolderSet<Biome> biomes() {
+        HolderSet<Biome> all = ChasmStructures.ALL_BIOMES;
+        return all != null ? all : HolderSet.direct();
     }
 
     @Override
