@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
@@ -145,10 +146,8 @@ public class SinkholePiece extends StructurePiece {
                     if (sx == 0 && sz == 0)
                         continue;
                     BlockPos p = new BlockPos(centerX + sx * gap * 16, 64, centerZ + sz * gap * 16);
-                    Holder<Structure> sinkhole = server.registryAccess().registryOrThrow(Registries.STRUCTURE)
-                            .getHolderOrThrow(ResourceKey.create(Registries.STRUCTURE,
-                                    ResourceLocation.fromNamespaceAndPath("what_a_day", "sinkhole")));
-                    StructureStart other = structureManager.getStructureWithPieceAt(p, sinkhole);
+                    StructureStart other = structureManager.getStructureWithPieceAt(p,
+                            TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("what_a_day", "sinkhole")));
                     if (other != null && (other.getChunkPos().x != startChunkX || other.getChunkPos().z != startChunkZ))
                         return false;
                 }
