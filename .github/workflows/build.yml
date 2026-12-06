@@ -27,7 +27,7 @@ jobs:
           unzip -q gradle.zip
 
       - name: Remove stale chasm namespace
-        run: rm -rf src/main/resources/assets/chasm src/main/resources/data/chasm
+        run: rm -rf src/main/resources/assets/chasm src/main/resources/data/chasm src/main/java/dev/chasm/chasm/mixin/AdvancementsPager.java
 
       - name: Build
         run: ./gradle-8.10.2/bin/gradle --no-daemon --console=plain build

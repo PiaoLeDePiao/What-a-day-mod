@@ -5,9 +5,6 @@ import dev.chasm.chasm.ChasmConfig;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
@@ -18,9 +15,10 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 
 /**
  * FR-4：天坑结构。
- * 位置选择：在结构网格区块 ±3 内寻找"大片海洋/水域"（3×3 邻域海洋群系数最多的点）作为坑中心，
- * 找不到则用网格中心。出生点保护与大坑间距检查在 SinkholePiece 的 postProcess 中完成
- * （findGenerationPoint 阶段拿不到 StructureManager 与出生点）。
+ * 实例由数据包定义（data/what_a_day/worldgen/structure/sinkhole.json，
+ * biomes 为 #minecraft:is_overworld）。生成点选择：在结构网格区块 ±3 内寻找
+ * "大片海洋/水域"（3×3 邻域海洋群系数最多的点）作为坑中心，找不到则用网格中心。
+ * 出生点保护与大坑间距检查在 SinkholePiece 的 postProcess 中完成。
  */
 public class SinkholeStructure extends Structure {
 
@@ -33,13 +31,6 @@ public class SinkholeStructure extends Structure {
     @Override
     public StructureType<?> type() {
         return ChasmStructures.SINKHOLE_TYPE.get();
-    }
-
-    /** 动态返回全部群系：空集合会被判定为"任何群系都不允许"，导致结构不生成、/locate 找不到。 */
-    @Override
-    public HolderSet<Biome> biomes() {
-        HolderSet<Biome> all = ChasmStructures.ALL_BIOMES;
-        return all != null ? all : HolderSet.direct();
     }
 
     @Override

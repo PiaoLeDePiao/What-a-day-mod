@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1526052012,
+    "separation": 5,
+    "spacing": 8
+  },
+  "structures": [
+    {
+      "structure": "what_a_day:sinkhole",
+      "weight": 1
+    }
+  ]
+}
