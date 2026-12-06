@@ -1,5 +1,6 @@
 package dev.chasm.chasm.mixin;
 
+import dev.chasm.chasm.client.AdvancementsPager;
 import java.util.Map;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;

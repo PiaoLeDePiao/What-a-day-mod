@@ -1,5 +1,6 @@
 package dev.chasm.chasm.mixin;
 
+import dev.chasm.chasm.client.AdvancementsPager;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.advancements.AdvancementTab;
 import org.spongepowered.asm.mixin.Mixin;
