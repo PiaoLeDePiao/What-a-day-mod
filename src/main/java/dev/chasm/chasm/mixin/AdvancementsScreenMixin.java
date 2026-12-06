@@ -3,6 +3,7 @@ package dev.chasm.chasm.mixin;
 import java.util.Map;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.advancements.AdvancementTab;
 import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
 import net.minecraft.network.chat.Component;
@@ -17,7 +18,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * NeoForge 21.1.252 尚无此功能（官方分页在更晚版本才加入），此处自行实现。
  */
 @Mixin(AdvancementsScreen.class)
-public abstract class AdvancementsScreenMixin {
+public abstract class AdvancementsScreenMixin extends Screen {
+
+    protected AdvancementsScreenMixin(Component title) {
+        super(title);
+    }
 
     @Shadow
     private Map<Integer, AdvancementTab> tabs;
