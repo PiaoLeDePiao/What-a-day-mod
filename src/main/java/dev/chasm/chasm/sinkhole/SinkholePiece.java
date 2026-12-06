@@ -5,7 +5,10 @@ import java.util.List;
 import dev.chasm.chasm.ChasmConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
@@ -20,6 +23,7 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
@@ -141,7 +145,10 @@ public class SinkholePiece extends StructurePiece {
                     if (sx == 0 && sz == 0)
                         continue;
                     BlockPos p = new BlockPos(centerX + sx * gap * 16, 64, centerZ + sz * gap * 16);
-                    StructureStart other = structureManager.getStructureWithPieceAt(p, ChasmStructures.SINKHOLE.get());
+                    Holder<Structure> sinkhole = server.registryAccess().registryOrThrow(Registries.STRUCTURE)
+                            .getHolderOrThrow(ResourceKey.create(Registries.STRUCTURE,
+                                    ResourceLocation.fromNamespaceAndPath("what_a_day", "sinkhole")));
+                    StructureStart other = structureManager.getStructureWithPieceAt(p, sinkhole);
                     if (other != null && (other.getChunkPos().x != startChunkX || other.getChunkPos().z != startChunkZ))
                         return false;
                 }
