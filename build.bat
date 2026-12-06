@@ -71,7 +71,7 @@ echo.
 call ".gradle-dist\gradle-8.10.2\bin\gradle.bat" --no-daemon --console=plain build > build-log.txt 2>&1
 if errorlevel 1 goto build_fail
 
-if not exist "build\libs\what_a_day-0.5.0-all.jar" goto build_missing
+if not exist "build\libs\what_a_day-0.5.1-all.jar" goto build_missing
 
 echo.
 echo ==========================================================
@@ -79,7 +79,7 @@ echo  BUILD SUCCESS
 echo  Output files in build\libs :
 dir /b build\libs
 echo.
-echo  Copy what_a_day-0.5.0-all.jar into your mods folder.
+echo  Copy what_a_day-0.5.1-all.jar into your mods folder.
 echo ==========================================================
 pause
 exit /b 0
